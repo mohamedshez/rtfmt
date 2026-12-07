@@ -1,62 +1,85 @@
+<div align="center">
 
-# RTFMT Demo [Real Time Flood Monitoring Tool]
+<img src="frontend/images/logo.png" alt="Site logo" height="112">
 
-Live Demo Available -
-- ~~AWS - [Hosted on EC2 Instance](http://18.169.158.177/)~~
-- Netlify - [Hosted using Netlify Deployment](https://shez.netlify.app/)
+# 🌊 Real Time Flood Monitoring Tool
 
-<img src="https://github.com/shez1461/rtfmt/blob/main/frontend/images/white_rt.png" width="250" height="250">
-<img src="https://github.com/shez1461/rtfmt/blob/main/frontend/images/dark_rt.png" width="250" height="250">
+**Pick a station. See how the water moved in the last 24 hours.**
 
-Folders:
-```sh
-frontend/    # Frontend server uses live-server
+![jQuery 3.6](https://img.shields.io/badge/jQuery-3.6-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=jquery&logoColor=white)
+![Bootstrap 5.1](https://img.shields.io/badge/Bootstrap-5.1-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=bootstrap&logoColor=white)
+![Chart.js 3.6](https://img.shields.io/badge/Chart.js-3.6-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=chartdotjs&logoColor=white)
+![JavaScript no build](https://img.shields.io/badge/JavaScript-no_build-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=javascript&logoColor=white)
+
+</div>
+
+```text
+ metres
+  1.5 ┤
+  1.0 ┤●                                       high water
+  0.5 ┤  ●                  ●  ●            ●
+  0.0 ┤~~~~~●~~~~~~~~~~~~●~~~~~~~~●~~~~~~●~~~~~~~~~~~~~
+ -0.5 ┤        ●      ●              ●
+ -1.0 ┤           ●                            low water
+      └────────────────────────────────────────────────
+       yesterday                                    now
 ```
 
-### Initial setup & Environment used
-`OS - Ubuntu 20.04 LTS`
-`Editor - Visual Studio Code`
-`Chromium: 91.0.4472.164`
-`Node.js: 14.16.0`
+<sub>A sketch of a tidal station, not live data.</sub>
 
+RTFMT shows river and sea levels in England, using open data from the Environment Agency. Choose a monitoring station to get a line chart of its readings and a table of the same numbers, taken every 15 minutes.
 
-## Data from Environment Agency GOV UK
-A tool built using JavaScript/jQuery framework - User interface with an input to select station, plot (mASD)Readings in a line graph as stated in the test request and display data in associated table.
+| Light | Dark |
+| :---: | :---: |
+| <img src="frontend/images/white_rt.png" alt="Flood tool in light mode, with a chart of a tidal station" width="330"> | <img src="frontend/images/dark_rt.png" alt="Flood tool in dark mode, with the same chart" width="330"> |
 
+## Upstream to downstream
 
-### Prerequisites
-```sh
-curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
-sudo apt update
-sudo apt-get install -y nodejs
+```mermaid
+flowchart LR
+    E["Environment Agency<br/>flood-monitoring API"] -->|"first 200 stations"| S["Station list"]
+    S -->|"you choose one"| R["Readings from<br/>the last 24 hours"]
+    R --> C["Line chart"]
+    R --> T["Table"]
 ```
 
+- There is no server, account or API key. Your browser asks the Environment Agency directly.
+- Stations are listed by catchment name, so some names appear more than once. Stations without one show as `N/A`.
+- Your light or dark choice is remembered.
 
-### Setting up environment
-To run this demo you must serve it from a server rather than the file system.
-This demo requires webpack to build and run. To install webpack (and other dependencies) run:
-```sh
-> npm install
-```
-To run the demo, install and run Live Server:
-```sh
-> npm install live-server
-> npx live-server
-```
-Live Server will automatically open a new browser tab on your default web browser at:
-- http://localhost:8080
+> [!WARNING]
+> This is a demo. For real flood warnings, use [GOV.UK: check for flooding](https://www.gov.uk/check-flooding).
 
+## Run it
 
-### Or Enter URL into web browser manually:
+You need [Node.js](https://nodejs.org). The libraries are already in the repository, so there is nothing to build:
 
 ```sh
-http://<ip address>:8080
-ie;
-http://127.0.0.1:8080
-or
-http://localhost:8080
+git clone https://github.com/mohamedshez/rtfmt.git
+cd rtfmt/frontend
+npx live-server
 ```
 
+Open <http://localhost:8080>.
 
-#### Author - [Mohamed Shez](https://github.com/shez1461)
-These APIs are provided as open data under the Open Government Licence with no requirement for registration. If you make use of this data please acknowledge this with the following attribution statement - "this uses Environment Agency flood and river level data from the real-time data API (Beta)"
+The old Netlify and AWS demos are offline.
+
+## Planned
+
+| | Change | Why |
+| :---: | --- | --- |
+| 🎨 | A more presentable interface, using a simple jQuery library | The current page is plain |
+| ▲ | Hosting on Vercel instead of Netlify | The Netlify site is offline |
+| 🔒 | Call the API over `https` | Browsers can block its `http` requests on a secure site, so this has to come with the move |
+
+## Where things are
+
+| File | Job |
+| --- | --- |
+| [`frontend/index.html`](frontend/index.html) | The page |
+| [`frontend/js/app.js`](frontend/js/app.js) | Fetches the data, fills the table and draws the chart |
+| [`frontend/css/demo.css`](frontend/css/demo.css) | Light and dark themes |
+
+## Data credit
+
+This uses Environment Agency flood and river level data from the real-time data API (Beta). The data is open, needs no registration, and is under the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). [API documentation](https://environment.data.gov.uk/flood-monitoring/doc/reference)
