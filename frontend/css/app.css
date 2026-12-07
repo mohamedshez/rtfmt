@@ -1,0 +1,97 @@
+@font-face { font-family: Ubuntu; src: url(../fonts/Ubuntu/ubuntu-regular-webfont.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Ubuntu; src: url(../fonts/Ubuntu/ubuntu-bold-webfont.woff) format("woff"); font-weight: bold; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e9f1f4, #0b1a24);
+  --panel: light-dark(#fff, #122633);
+  --ink: light-dark(#10202b, #e6f0f5);
+  --soft: light-dark(#4a6070, #a3b9c6);
+  --line: light-dark(#c3d3db, #2b4555);
+  --field: light-dark(#6b8290, #7692a2);
+  --water: light-dark(#0f6f9c, #4fb8e6);
+  --band: light-dark(#2a7d5f, #62c79f);
+  --high: light-dark(#a8480c, #ffb070);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 68rem; padding: 0 clamp(1rem, 4vw, 2.5rem); background: var(--page); color: var(--ink); font: 1rem/1.5 Ubuntu, system-ui, sans-serif; }
+a { color: var(--water); }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: bold; color: inherit; text-decoration: none; }
+button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--field); border-radius: 6px; background: var(--panel); cursor: pointer; }
+.quiet { background: none; }
+
+/* The button names the theme it switches to. */
+.to-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  .to-light { display: inline; }
+  .to-dark { display: none; }
+}
+:root:has(> head > meta[content="dark"]) { .to-light { display: inline; } .to-dark { display: none; } }
+:root:has(> head > meta[content="light"]) { .to-light { display: none; } .to-dark { display: inline; } }
+
+h1 { margin: 1.5rem 0 1.25rem; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.find label { display: block; margin-bottom: .4rem; }
+#search { width: 100%; height: 3.5rem; padding: 0 1rem; border: 2px solid var(--field); border-radius: 8px; background: var(--panel); font-size: 1.125rem; }
+#search::placeholder { color: var(--soft); opacity: 1; }
+.picks { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.picks a { display: inline-flex; align-items: center; min-height: 44px; }
+.picks a[aria-current] { color: inherit; font-weight: bold; text-decoration: none; }
+
+.ui-autocomplete { position: absolute; z-index: 10; margin: 0; padding: .25rem; max-height: min(24rem, 60vh); overflow-y: auto; list-style: none; background: var(--panel); border: 1px solid var(--field); border-radius: 8px; box-shadow: 0 12px 32px rgb(0 20 35 / .25); }
+.ui-menu-item-wrapper { padding: .5rem .75rem; border-radius: 5px; cursor: pointer; }
+.ui-menu-item-wrapper small { display: block; color: var(--soft); font-size: .875rem; }
+.ui-menu-item-wrapper.ui-state-active { background: var(--water); color: var(--panel); }
+.ui-state-active small { color: inherit; }
+.ui-helper-hidden-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.station { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3.5rem); margin-top: 1.25rem; padding: clamp(1rem, 4vw, 2.5rem); background: var(--panel); border-radius: 10px; }
+.board { margin: 0; }
+.board svg { display: block; width: 100%; max-height: 36rem; }
+h2 { font-size: 1.75rem; line-height: 1.2; overflow-wrap: anywhere; }
+h3 { margin: 1.75rem 0 .5rem; font-size: 1rem; }
+.place, .note { color: var(--soft); }
+.note { margin-top: 1rem; font-size: .875rem; }
+.measure { margin-top: .75rem; }
+.measure select { min-height: 44px; max-width: 100%; padding: 0 .5rem; border: 1px solid var(--field); border-radius: 6px; background: var(--panel); }
+.message:not(:empty) { margin: 1.5rem 0 1rem; }
+.now { margin-top: 1rem; font-size: 1.125rem; }
+.now strong { margin-right: .5rem; font-size: clamp(2.75rem, 9vw, 4.25rem); line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+#trend { display: inline-block; }
+.range { font-weight: bold; }
+.range.above { color: var(--high); }
+.chart { position: relative; height: 17rem; }
+
+summary { display: list-item; padding: .65rem 0; margin-top: .75rem; cursor: pointer; }
+.table { max-height: 20rem; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+th, td { padding: .4rem .75rem; text-align: left; border-bottom: 1px solid var(--line); }
+th + th, td + td { text-align: right; }
+thead { position: sticky; top: 0; background: var(--panel); }
+
+footer { display: grid; gap: .5rem; max-width: 46rem; padding: 2rem 0 3rem; font-size: .875rem; color: var(--soft); }
+footer strong { color: var(--ink); }
+
+/* Gauge board: painted the same in both themes, like the real thing. */
+.plate { fill: #fff; stroke: light-dark(#10202b, #a3b9c6); stroke-width: 4; }
+.mark { fill: #10202b; }
+.num { fill: #10202b; font: bold 17px Ubuntu, sans-serif; }
+.flood { fill: #1d8fc1; opacity: .5; }
+.surface { fill: none; stroke: #0f6f9c; stroke-width: 4; }
+.usual { fill: none; stroke: var(--band); stroke-width: 3; }
+.usual-text { fill: var(--band); font: bold 14px Ubuntu, sans-serif; text-anchor: middle; }
+
+@media (width < 46rem) {
+  .station { grid-template-columns: minmax(0, 1fr); margin-inline: -.5rem; }
+  .board { order: 2; }
+  .board svg { max-height: 24rem; }
+}
