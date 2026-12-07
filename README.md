@@ -1,15 +1,17 @@
 <div align="center">
 
-<img src="frontend/images/logo.png" alt="Site logo" height="112">
+<img src="frontend/images/logo.svg" alt="Site logo" height="112">
 
 # 🌊 Real Time Flood Monitoring Tool
 
 **Pick a station. See how the water moved in the last 24 hours.**
 
-![jQuery 3.6](https://img.shields.io/badge/jQuery-3.6-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=jquery&logoColor=white)
-![Bootstrap 5.1](https://img.shields.io/badge/Bootstrap-5.1-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=bootstrap&logoColor=white)
-![Chart.js 3.6](https://img.shields.io/badge/Chart.js-3.6-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=chartdotjs&logoColor=white)
+![jQuery 4.1](https://img.shields.io/badge/jQuery-4.1-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=jquery&logoColor=white)
+![jQuery UI 1.14](https://img.shields.io/badge/jQuery_UI-1.14-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=jqueryui&logoColor=white)
+![Chart.js 4.6](https://img.shields.io/badge/Chart.js-4.6-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=chartdotjs&logoColor=white)
 ![JavaScript no build](https://img.shields.io/badge/JavaScript-no_build-1d8fc1?style=flat-square&labelColor=0b3d5c&logo=javascript&logoColor=white)
+
+**[rtfmt.shez.app](https://rtfmt.shez.app)**
 
 </div>
 
@@ -27,25 +29,28 @@
 
 <sub>A sketch of a tidal station, not live data.</sub>
 
-RTFMT shows river and sea levels in England, using open data from the Environment Agency. Choose a monitoring station to get a line chart of its readings and a table of the same numbers, taken every 15 minutes.
+RTFMT shows river and sea levels in England, using open data from the Environment Agency. Search about 2,500 monitoring stations by river, town or name. Each one gets a gauge board showing the water now, a chart of the last 24 hours and a table of the same readings, usually taken every 15 minutes.
 
 | Light | Dark |
 | :---: | :---: |
-| <img src="frontend/images/white_rt.png" alt="Flood tool in light mode, with a chart of a tidal station" width="330"> | <img src="frontend/images/dark_rt.png" alt="Flood tool in dark mode, with the same chart" width="330"> |
+| <img src="docs/light.jpg" alt="Tower Pier in the light theme, with a gauge board and a tide chart" width="400"> | <img src="docs/dark.jpg" alt="Tower Pier in the dark theme" width="400"> |
 
 ## Upstream to downstream
 
 ```mermaid
 flowchart LR
-    E["Environment Agency<br/>flood-monitoring API"] -->|"first 200 stations"| S["Station list"]
-    S -->|"you choose one"| R["Readings from<br/>the last 24 hours"]
+    F["Station list<br/>saved in this repository"] -->|"you choose one"| R["Readings from<br/>the last 24 hours"]
+    E["Environment Agency<br/>flood-monitoring API"] -->|"live, over https"| R
+    R --> G["Gauge board"]
     R --> C["Line chart"]
     R --> T["Table"]
 ```
 
 - There is no server, account or API key. Your browser asks the Environment Agency directly.
-- Stations are listed by catchment name, so some names appear more than once. Stations without one show as `N/A`.
-- Your light or dark choice is remembered.
+- The station list is saved here because the API can take ten seconds or more to send it. Readings are always live, and can take a while too.
+- Where the Environment Agency publishes a usual range that fits the reading, the page says whether the water is above, within or below it.
+- Each station has its own link, such as [`?station=0007`](https://rtfmt.shez.app/?station=0007) for Tower Pier.
+- The page follows your system's light or dark theme, and remembers if you switch.
 
 > [!WARNING]
 > This is a demo. For real flood warnings, use [GOV.UK: check for flooding](https://www.gov.uk/check-flooding).
@@ -62,23 +67,24 @@ npx live-server
 
 Open <http://localhost:8080>.
 
-The old Netlify and AWS demos are offline.
+To refresh the station list, run this from the repository root:
 
-## Planned
+```sh
+node scripts/build-stations.mjs
+```
 
-| | Change | Why |
-| :---: | --- | --- |
-| 🎨 | A more presentable interface, using a simple jQuery library | The current page is plain |
-| ▲ | Hosting on Vercel instead of Netlify | The Netlify site is offline |
-| 🔒 | Call the API over `https` | Browsers can block its `http` requests on a secure site, so this has to come with the move |
+Vercel publishes the `frontend` folder as it is when `main` changes. There is no build, branches don't deploy, and changes outside `frontend` and `vercel.json` are skipped.
 
 ## Where things are
 
 | File | Job |
 | --- | --- |
 | [`frontend/index.html`](frontend/index.html) | The page |
-| [`frontend/js/app.js`](frontend/js/app.js) | Fetches the data, fills the table and draws the chart |
-| [`frontend/css/demo.css`](frontend/css/demo.css) | Light and dark themes |
+| [`frontend/js/app.js`](frontend/js/app.js) | Search, readings, gauge board and chart |
+| [`frontend/css/app.css`](frontend/css/app.css) | Layout, and the light and dark themes |
+| [`frontend/data/stations.json`](frontend/data/stations.json) | The saved station list |
+| [`scripts/build-stations.mjs`](scripts/build-stations.mjs) | Refreshes that list |
+| [`vercel.json`](vercel.json) | Hosting settings |
 
 ## Data credit
 
